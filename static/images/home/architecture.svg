@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t d" font-family="Figtree Variable, Figtree, system-ui, sans-serif">
+  <title id="t">ioFog architecture</title>
+  <desc id="d">The control plane holds the Controller with the EdgeOps Console, a Router and a NATS hub. iofogctl on a workstation and the browser talk to the Controller API. Three Edgelet nodes each run a Router, a NATS leaf and microservices. Every node opens its connections out to the control plane, so nodes can sit behind NAT or a firewall.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4668fd"/></marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#4668fd;stroke-width:2.5}
+    .cp{fill:#eef1ff;stroke:#4668fd;stroke-width:2.5}
+    .chip{fill:#4668fd}
+    .chipt{fill:#fff;font-size:15px;font-weight:700}
+    .h{fill:#002e43;font-size:20px;font-weight:700}
+    .s{fill:#57687d;font-size:14px}
+    .line{stroke:#4668fd;stroke-width:2.5;fill:none;stroke-dasharray:7 6}
+    .ms{fill:#fafcff;stroke:#9aacfe;stroke-width:2}
+  </style>
+  <!-- control plane -->
+  <rect class="cp" x="250" y="20" width="460" height="170" rx="18"/>
+  <text class="h" x="480" y="54" text-anchor="middle">Control plane</text>
+  <rect class="box" x="280" y="72" width="190" height="92" rx="12"/>
+  <text class="h" x="375" y="108" text-anchor="middle">Controller</text>
+  <text class="s" x="375" y="132" text-anchor="middle">REST API and</text>
+  <text class="s" x="375" y="150" text-anchor="middle">EdgeOps Console</text>
+  <rect class="chip" x="500" y="78" width="180" height="36" rx="18"/>
+  <text class="chipt" x="590" y="101" text-anchor="middle">Router</text>
+  <rect class="chip" x="500" y="124" width="180" height="36" rx="18"/>
+  <text class="chipt" x="590" y="147" text-anchor="middle">NATS hub</text>
+  <!-- workstation -->
+  <rect class="box" x="20" y="72" width="170" height="92" rx="12"/>
+  <text class="h" x="105" y="108" text-anchor="middle">iofogctl</text>
+  <text class="s" x="105" y="132" text-anchor="middle">or a browser</text>
+  <text class="s" x="105" y="150" text-anchor="middle">on your workstation</text>
+  <path class="line" d="M190 118H274" marker-end="url(#a)"/>
+  <!-- nodes -->
+  <g>
+    <rect class="box" x="60" y="330" width="250" height="170" rx="14"/>
+    <text class="h" x="185" y="364" text-anchor="middle">Edgelet node</text>
+    <rect class="chip" x="80" y="380" width="100" height="30" rx="15"/><text class="chipt" x="130" y="400" text-anchor="middle">Router</text>
+    <rect class="chip" x="190" y="380" width="100" height="30" rx="15"/><text class="chipt" x="240" y="400" text-anchor="middle">NATS leaf</text>
+    <rect class="ms" x="80" y="424" width="100" height="56" rx="8"/><text class="s" x="130" y="457" text-anchor="middle">microservice</text>
+    <rect class="ms" x="190" y="424" width="100" height="56" rx="8"/><text class="s" x="240" y="457" text-anchor="middle">microservice</text>
+  </g>
+  <g>
+    <rect class="box" x="355" y="330" width="250" height="170" rx="14"/>
+    <text class="h" x="480" y="364" text-anchor="middle">Edgelet node</text>
+    <rect class="chip" x="375" y="380" width="100" height="30" rx="15"/><text class="chipt" x="425" y="400" text-anchor="middle">Router</text>
+    <rect class="chip" x="485" y="380" width="100" height="30" rx="15"/><text class="chipt" x="535" y="400" text-anchor="middle">NATS leaf</text>
+    <rect class="ms" x="375" y="424" width="100" height="56" rx="8"/><text class="s" x="425" y="457" text-anchor="middle">microservice</text>
+    <rect class="ms" x="485" y="424" width="100" height="56" rx="8"/><text class="s" x="535" y="457" text-anchor="middle">AI model</text>
+  </g>
+  <g>
+    <rect class="box" x="650" y="330" width="250" height="170" rx="14"/>
+    <text class="h" x="775" y="364" text-anchor="middle">Edgelet node</text>
+    <rect class="chip" x="670" y="380" width="100" height="30" rx="15"/><text class="chipt" x="720" y="400" text-anchor="middle">Router</text>
+    <rect class="chip" x="780" y="380" width="100" height="30" rx="15"/><text class="chipt" x="830" y="400" text-anchor="middle">NATS leaf</text>
+    <rect class="ms" x="670" y="424" width="210" height="56" rx="8"/><text class="s" x="775" y="457" text-anchor="middle">microservice</text>
+  </g>
+  <!-- outbound connections -->
+  <path class="line" d="M185 330V260H420V194" marker-end="url(#a)"/>
+  <path class="line" d="M480 330V194" marker-end="url(#a)"/>
+  <path class="line" d="M775 330V260H540V194" marker-end="url(#a)"/>
+  <text class="s" x="657" y="285" text-anchor="middle">nodes connect out</text>
+</svg>

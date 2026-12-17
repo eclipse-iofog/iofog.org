@@ -1,0 +1,85 @@
+# URL map for the iofog.org rebuild (W1.2; decision 2026-12-17-iofog-org-site
+# in Datasance/company-knowledge). Every URL in live-urls.txt must match a rule.
+# Rules are checked top to bottom; the first match wins. `pages` entries are
+# checked before the rules: W3 adds one per unversioned 3.7 page that gets a
+# v3.9 counterpart.
+#
+# Actions:
+#   keep: the new build serves a file at the same path (live page, static file
+#         or the frozen archive).
+#   redirect: <path>  the build has a redirect page at the old path that sends
+#         readers to <path>, and <path> exists in the build.
+#   redirect_prefix: [<old prefix>, <new prefix>]  the same, keeping the rest
+#         of the path.
+#   gone: nothing is served; allowed to 404.
+# A pattern ending in /** matches that folder and everything below it.
+
+pages: {}
+
+rules:
+  # Frozen archive (orphan `archive` branch), same paths as today.
+  - match: /docs/3.7/
+    redirect: /docs/3.7/getting-started/whats-new.html
+  - match: /docs/3/
+    redirect: /docs/3/getting-started/core-concepts.html
+  - match: /docs/3.7/**
+    keep: true
+  - match: /docs/3/**
+    keep: true
+
+  # Dropped versions (2019 to 2021).
+  - match: /docs/1.0.0/**
+    redirect: /docs/older-releases/
+  - match: /docs/1.1.0/**
+    redirect: /docs/older-releases/
+  - match: /docs/1.2.0/**
+    redirect: /docs/older-releases/
+  - match: /docs/1.3.0/**
+    redirect: /docs/older-releases/
+  - match: /docs/2/**
+    redirect: /docs/older-releases/
+
+  # The docs entry point and the old unversioned paths, which pointed at 3.7.
+  # Until W3 maps a page to its v3.9 counterpart, it keeps pointing at 3.7.
+  - match: /docs/
+    redirect: /docs/get-started/what-is-iofog/
+  - match: /docs/**
+    redirect_prefix: [/docs/, /docs/3.7/]
+
+  # Site pages.
+  - match: /
+    keep: true
+  - match: /releases.html
+    redirect: /releases/
+  - match: /community.html
+    redirect: /community/
+  - match: /case-studies.html
+    redirect: /community/
+
+  # Files people fetch by URL from scripts and old docs: served unchanged.
+  - match: /linux.sh
+    keep: true
+  - match: /quick-start/**
+    keep: true
+  - match: /iofog-realm-template.json
+    keep: true
+  - match: /swagger/**
+    keep: true
+  - match: /images/**
+    keep: true
+  - match: /CNAME
+    keep: true
+  - match: /robots.txt
+    keep: true
+  # The old site registered a service worker (gatsby-plugin-offline). The new
+  # site serves a sw.js that clears its caches and unregisters itself.
+  - match: /sw.js
+    keep: true
+
+  # Replaced by the new build's own files.
+  - match: /sitemap-index.xml
+    gone: true
+  - match: /sitemap-0.xml
+    gone: true
+  - match: /manifest.webmanifest
+    gone: true

@@ -1,0 +1,133 @@
+# How component docs become iofog.org pages (W2; decision 2026-12-17-iofog-org-site,
+# rulings Q8 and Q16). The component repos publish one set of docs, written for the
+# Datasance build. This file changes four things at import:
+#   1. components: per-repo changes to the docs.yaml manifest (names, routes, globs), a
+#      deny list of pages that are Datasance-only, line edits (edits:) and allowed facts
+#      (allow:) for one repo.
+#   1b. edits (top level): line edits for every page. Edits run on the source text before
+#      the name map; a repo edit that matches nothing fails check:names.
+#   2. names: the Datasance-to-ioFog name map, applied to page text in order. Taken from
+#      the FLAVOR switch in iofogctl's Makefile and the "Coming from Eclipse ioFog" table.
+#   3. unlink: links to Datasance sites that have no iofog.org page; the link text stays.
+# Then the leftover check reports any Datasance name still on a page (allow: lists facts
+# that keep the name, such as an annotation key the code hard-codes).
+
+components:
+  iofogctl:
+    component: iofogctl
+    title: iofogctl
+    routes:
+      cli/potctl: cli/iofogctl
+    globs:
+      potctl_md/potctl*.md: iofogctl_md/iofogctl*.md
+    exclude: []
+    edits:
+      # Example database values and the CR name: the ioFog build names its ControlPlane
+      # `iofog` (iofogctl Makefile, CLI_CP_CR_NAME).
+      - { from: '^(\s*(?:user|databaseName)): pot #', to: '$1: iofog #' }
+      # Links to the generated command pages: the glob above reads iofogctl_md, so point
+      # the links there too and they resolve to site pages, not GitHub.
+      - { from: '(\]\((?:\.\./)*)potctl_md/potctl', to: '$1iofogctl_md/iofogctl' }
+      - { file: docs/yaml/kubernetes-control-plane.md, from: 'custom resource name is \*\*`pot`\*\*', to: 'custom resource name is **`iofog`**' }
+  edgeops-console:
+    routes:
+      /get-started/edgeops-console: edgeops-console
+    exclude: []
+  controller:
+    edits:
+      # The ioFog image sets CONTROLLER_DISTRIBUTION=iofog (Controller Dockerfile and Makefile).
+      - { file: docs/controller-config.md, from: '^\| `flavor\.distribution` \| `datasance` \|', to: '| `flavor.distribution` | `iofog` |' }
+      - { file: docs/controller-config.md, from: 'derived from the distribution: `datasance\.com/component` for `datasance`, `iofog\.org/component` for `iofog`\. Any other distribution uses `iofog\.org/component`\.', to: 'derived from the distribution: `iofog.org/component` for `iofog` and for any other value.' }
+      - { file: docs/external-oidc-providers.md, from: ', `datasance\.com/v3` on Datasance images\.', to: '.' }
+      - { file: docs/rbac-reference.md, from: ' and `datasance\.com/v3` on Datasance images\.', to: '.' }
+      - { file: docs/service-interconnection.md, from: '^\| `datasance` \(default\) \| `datasance\.com/component: router` \|\n\| `iofog` \|', to: '| `iofog` (default) |' }
+      - { file: docs/service-interconnection.md, from: 'app\.kubernetes\.io/instance: pot$', to: 'app.kubernetes.io/instance: iofog' }
+  edgelet:
+    edits:
+      - { file: docs/edgelet/installation.md, from: 'Binaries are published from two repositories:', to: 'Binaries are published on the GitHub releases page:' }
+      - { file: docs/edgelet/installation.md, from: '^\| Datasance \| `https://github\.com/Datasance/edgelet/[^\n]*\n', to: '' }
+      - { file: docs/edgelet/architecture.md, from: '\bpot(\[| -->)', to: 'ctl$1' }
+      - { file: docs/edgelet/dns.md, from: '`metadata\.name` = `pot`', to: '`metadata.name` = `iofog`' }
+      - { file: docs/edgelet/dns.md, from: '`default\.pot\.svc\.bridge\.local`', to: '`default.iofog.svc.bridge.local`' }
+      - { file: docs/edgelet/persistence.md, from: '\| Pot controller snapshot', to: '| Controller snapshot' }
+      - { file: docs/edgelet/modules/statusreporter.md, from: 'format Pot-compatible payloads', to: 'format Controller-compatible payloads' }
+      - { file: docs/edgelet/modules/resourceconsumption.md, from: 'also sent to Pot in', to: 'also sent to the Controller in' }
+      - { file: docs/edgelet/modules/fieldagent.md, from: '\(Pot-compatible\)', to: '(Controller API)' }
+    allow:
+      # Hard-coded in Edgelet: both API groups are read and normalised to edgelet.iofog.org.
+      - '`edgelet.datasance.com/v1`'
+      # Test fixture file contents, quoted as they are in the repo.
+      - '| `default` | `pot` | Integration tests. DNS names: `edgelet.controller…`, `controller.default…`, `default.pot…` |'
+  router:
+    allow:
+      # SKUPPER_PLATFORM accepts `pot` and `iofog` for the same mode (router internal/config/platform.go).
+      - '`pot`'
+      - '"platform": "pot"'
+  iofog-operator:
+    edits:
+      - { file: README.md, from: '^## Mirrors and flavours\n[\s\S]*?(?=^## )', to: '' }
+      - { file: README.md, from: 'Each GitHub release has two tarballs, one per flavour: `manifests-iofog-<version>\.tar\.gz` and `manifests-datasance-<version>\.tar\.gz`\.', to: 'Each GitHub release has one manifest tarball per build. Use `manifests-iofog-<version>.tar.gz`.' }
+      - { file: README.md, from: '^FLAVOR=iofog +# or datasance$', to: 'FLAVOR=iofog' }
+      - { file: README.md, from: 'Work on the `develop` branch of the mirror \(feature branches `operator/<plan>-<topic>`\) and open a pull request to `eclipse-iofog/iofog-operator` `develop`\. After the merge, the same `v\*` tag goes on both mirrors\. ', to: 'Open a pull request to `eclipse-iofog/iofog-operator` `develop`. ' }
+      - { file: charts/iofog-operator/README.md, from: 'Published charts are stamped per mirror at package time: CRD group, default ControlPlane name, and image tags\. Install from your mirror\. ', to: 'Published charts are stamped at package time with the CRD group, the default ControlPlane name and the image tags. ' }
+      - { file: charts/iofog-operator/README.md, from: '^\| Datasance \| `https://datasance\.github\.io/[^\n]*\n', to: '' }
+      - { file: charts/iofog-operator/README.md, from: 'The standalone \[Datasance/helm\]\(https://github\.com/Datasance/helm\) chart \(`pot`\)', to: 'The standalone [eclipse-iofog/helm](https://github.com/eclipse-iofog/helm) chart' }
+      - { file: charts/iofog-operator/README.md, from: ' +# or the Datasance URL$', to: '' }
+      - { file: charts/iofog-operator/README.md, from: 'Leave it empty to use `pot` or `iofog` for the mirror you installed\.', to: 'Leave it empty to use `iofog`.' }
+      - { file: charts/iofog-operator/README.md, from: 'such as `pot-tls`', to: 'such as `iofog-tls`' }
+      - { file: charts/iofog-operator/README.md, from: ' +# Eclipse ioFog\n# kubectl get controlplanes\.datasance\.com[^\n]*$', to: '' }
+      - { file: docs/controlplane/controlplane-crd.md, from: '^(apiVersion: iofog\.org/v3) +# datasance\.com/v3 for the Datasance build$', to: '$1' }
+  ai-inference-onnx:
+    edits:
+      - { file: README.md, from: '^\[!\[(?:Engine|Dashboard) \(Datasance\)\][^\n]*\n', to: '' }
+      - { file: README.md, from: '^\*\*Upstream:\*\* (\[[^\]]+\]\([^)]+\)) · \*\*Datasance distribution:\*\*[^\n]*$', to: '**Source:** $1' }
+      - { file: README.md, from: '^\| Image \| Eclipse \| Datasance \| Who pulls it \|\n\|---\|---\|---\|---\|', to: "| Image | Name | Who pulls it |\n|---|---|---|" }
+      - { file: README.md, from: '^(\| [A-Za-z ]+ \| `ghcr\.io/eclipse-iofog/[^`]+` \|) `ghcr\.io/datasance/[^`]+` \|', to: '$1' }
+      - { file: docs/reference/images.md, from: 'Each GitHub remote publishes its own names on GHCR\. A tag on one GitHub remote publishes only that remote''s names\.', to: 'Images are published on GHCR.' }
+      - { file: docs/reference/images.md, from: '^\| Image \| `eclipse-iofog/ai-inference-onnx` \| `datasance/ai-inference-onnx` \|\n\|---\|---\|---\|', to: "| Image | Name |\n|---|---|" }
+      - { file: docs/reference/images.md, from: '^(\| [A-Za-z ]+ \| `ghcr\.io/eclipse-iofog/[^`]+` \|) `ghcr\.io/datasance/[^`]+` \|', to: '$1' }
+      - { file: docs/reference/images.md, from: '^`datasance/ai-inference-onnx` is a fork\. The tag shape is the same on each remote\.\n\n', to: '' }
+      - { file: docs/reference/images.md, from: 'on that remote''s (engine|dashboard) name', to: 'on the $1 image' }
+
+# Edits for every page, before the name map.
+edits:
+  # docs-lint switches in the component repos: tooling notes, not page text.
+  - { from: '^<!-- docs-lint-disable[^\n]*-->\n', to: '' }
+
+names:
+  - [https://docs.datasance.com/reference/, /docs/reference/]
+  # Versioned Controller API links (iofogctl NATS rule pages) go to the one current API page.
+  - [https://docs.datasance.com/api/v3.9.0/, /docs/api/]
+  - [https://docs.datasance.com/api/, /docs/api/]
+  - [https://downloads.datasance.com, https://iofog.datasance.com]
+  - [https://datasance.github.io/iofog-operator, https://eclipse-iofog.github.io/iofog-operator]
+  - [https://github.com/Datasance/potctl, https://github.com/eclipse-iofog/iofogctl]
+  - [Datasance/potctl, eclipse-iofog/iofogctl]
+  - [https://github.com/Datasance/, https://github.com/eclipse-iofog/]
+  - ["Datasance/", "eclipse-iofog/"]
+  - [ghcr.io/datasance, ghcr.io/eclipse-iofog]
+  - [controlplanes.datasance.com, controlplanes.iofog.org]
+  - [datasance.com/v3, iofog.org/v3]
+  - [datasance.com/component, iofog.org/component]
+  # Defaults that differ per build; the ioFog values are what the code uses.
+  - [on the Datasance registry, on ghcr.io/eclipse-iofog]
+  - [pot/$namespace/secrets, iofog/$namespace/secrets]
+  - ['\bpot-controller\b', iofog-controller]
+  - ['\bpotctl\b', iofogctl]
+  - ['\bPOTCTL', IOFOGCTL]
+  - ['\bDatasance PoT\b', Eclipse ioFog]
+  - ['\bPoT\b', ioFog]
+
+unlink:
+  - https://docs.datasance.com
+  - https://www.datasance.com
+  - https://datasance.com
+
+leftovers:
+  pattern: '(datasance|\bpotctl\b|\bPoT\b)'
+  flags: i
+  allow:
+    # Hard-coded in iofog-operator: the NATS server Secret annotation key.
+    - datasance.com/nats-replicas
+    # Linux package host for both builds (iofogctl Makefile PACKAGE_REPO_BASE).
+    - iofog.datasance.com

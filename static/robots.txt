@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: */tags/
-Disallow: */categories/
+Allow: /
 
-sitemap: link to site map
+Sitemap: https://iofog.org/sitemap.xml

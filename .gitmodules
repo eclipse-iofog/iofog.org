@@ -1,0 +1,36 @@
+[submodule "components/controller"]
+	path = components/controller
+	url = https://github.com/eclipse-iofog/controller
+	branch = develop
+[submodule "components/iofogctl"]
+	path = components/iofogctl
+	url = https://github.com/eclipse-iofog/iofogctl
+	branch = develop
+[submodule "components/router"]
+	path = components/router
+	url = https://github.com/eclipse-iofog/router
+	branch = develop
+[submodule "components/nats-server"]
+	path = components/nats-server
+	url = https://github.com/eclipse-iofog/nats-server
+	branch = develop
+[submodule "components/iofog-operator"]
+	path = components/iofog-operator
+	url = https://github.com/eclipse-iofog/iofog-operator
+	branch = develop
+[submodule "components/go-sdk"]
+	path = components/go-sdk
+	url = https://github.com/eclipse-iofog/iofog-go-sdk
+	branch = develop
+[submodule "components/edgelet"]
+	path = components/edgelet
+	url = https://github.com/eclipse-iofog/edgelet
+	branch = develop
+[submodule "components/edgeops-console"]
+	path = components/edgeops-console
+	url = https://github.com/eclipse-iofog/edgeops-console
+	branch = develop
+[submodule "components/ai-inference-onnx"]
+	path = components/ai-inference-onnx
+	url = https://github.com/eclipse-iofog/ai-inference-onnx
+	branch = develop
