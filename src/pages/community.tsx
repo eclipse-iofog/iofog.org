@@ -22,9 +22,18 @@ export default function Community(): React.ReactElement {
         <h2>Contribute</h2>
         <p>
           Contributions go in as pull requests. Sign the{' '}
-          <Link href="https://www.eclipse.org/legal/ECA.php">Eclipse Contributor Agreement</Link> first. The project page on{' '}
+          <Link href="https://www.eclipse.org/legal/ECA.php">Eclipse Contributor Agreement</Link> first, and read{' '}
+          <Link to="/docs/contributing/">Contributing</Link> for how to report bugs and send changes. The project page on{' '}
           <Link href="https://projects.eclipse.org/projects/iot.iofog">projects.eclipse.org</Link> lists committers and
           releases.
+        </p>
+        <h2>Code of conduct</h2>
+        <p>
+          Everyone in the ioFog community follows the{' '}
+          <Link href="https://www.eclipse.org/org/documents/Community_Code_of_Conduct.php">
+            Eclipse Community Code of Conduct
+          </Link>
+          .
         </p>
       </main>
     </Layout>

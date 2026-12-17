@@ -7,6 +7,7 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import { themes as prismThemes } from 'prism-react-renderer';
 import versions from './src/config/versions.json';
+import fillVersions from './src/remark/fillVersions';
 
 // OpenAPI specs the component import found (docs/reference/<component>/_import.json).
 function apiSpecs() {
@@ -38,6 +39,7 @@ const config: Config = {
     faster: true,
   },
   markdown: {
+    preprocessor: fillVersions,
     hooks: {
       onBrokenMarkdownLinks: 'throw',
     },
@@ -133,7 +135,7 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
-      additionalLanguages: ['bash', 'yaml', 'json', 'go'],
+      additionalLanguages: ['bash', 'go'],
     },
   } satisfies Preset.ThemeConfig,
 };

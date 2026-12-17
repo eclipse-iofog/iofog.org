@@ -31,21 +31,42 @@ function referenceCategories(): Item[] {
     });
 }
 
-// W2 shell: the learning path (12 to 15 pages) arrives in W3.
+// Learning path (community scope: about 15 pages), then the generated reference.
 const sidebars: SidebarsConfig = {
   docs: [
     {
       type: 'category',
       label: 'Get started',
       collapsed: false,
-      items: ['get-started/what-is-iofog'],
+      items: [
+        'get-started/what-is-iofog',
+        'get-started/core-concepts',
+        'get-started/architecture',
+        'get-started/install-iofogctl',
+        'get-started/quick-start-local',
+        'get-started/quick-start-kubernetes',
+        'get-started/quick-start-remote',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Use ioFog',
+      collapsed: false,
+      items: ['use/deploy-a-control-plane', 'use/add-edgelet-nodes', 'use/deploy-an-application'],
+    },
+    {
+      type: 'category',
+      label: 'Releases',
+      collapsed: false,
+      items: ['releases/release-notes', 'releases/upgrade', 'releases/coming-from-3-7', 'releases/support-matrix'],
     },
     {
       type: 'category',
       label: 'Reference',
-      collapsed: false,
+      collapsed: true,
       items: referenceCategories() as never[],
     },
+    'contributing',
     'older-releases',
   ],
 };

@@ -117,3 +117,131 @@
 .hero--iofog .button + .button {
   margin-left: 0.75rem;
 }
+
+/* Home page (W3) */
+.home-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.home-free {
+  font-weight: 700;
+}
+.home-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 1rem;
+}
+.hero--iofog .button + .button {
+  margin-left: 0;
+}
+.home-release,
+.home-label,
+.home-since {
+  font-size: 0.875rem;
+  color: var(--ifm-color-content-secondary);
+}
+.home-label {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.home-section {
+  padding: 4rem 0;
+}
+.home-section--tint {
+  background: var(--iofog-bg);
+}
+[data-theme='dark'] .home-section--tint {
+  background: #00243a;
+}
+.home-section h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+.home-grid {
+  display: grid;
+  gap: 2rem;
+}
+.home-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.home-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.home-grid h3 {
+  font-size: 1.15rem;
+}
+.home-card {
+  display: block;
+  padding: 1.5rem;
+  border: 1px solid #dfe5f2;
+  border-radius: 12px;
+  background: var(--ifm-background-color);
+  color: inherit;
+}
+.home-card:hover {
+  border-color: var(--ifm-color-primary);
+  text-decoration: none;
+  color: inherit;
+}
+[data-theme='dark'] .home-card {
+  border-color: #1d4660;
+}
+.home-card p {
+  margin-bottom: 0;
+}
+.home-diagram {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin: 0 auto;
+}
+[data-theme='dark'] .home-diagram {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+}
+.home-more {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+.home-contributors {
+  color: var(--ifm-color-content-secondary);
+  margin-top: 1.5rem;
+}
+@media (max-width: 996px) {
+  .home-hero,
+  .home-grid--4,
+  .home-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+.home-hero > div {
+  min-width: 0;
+}
+.home-ai {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.home-facts {
+  margin: 0;
+  padding: 1.5rem 1.5rem 1.5rem 2.75rem;
+  border: 1px solid #dfe5f2;
+  border-radius: 12px;
+}
+.home-facts li + li {
+  margin-top: 0.75rem;
+}
+[data-theme='dark'] .home-facts {
+  border-color: #1d4660;
+}
+@media (max-width: 996px) {
+  .home-ai {
+    grid-template-columns: 1fr;
+  }
+}
