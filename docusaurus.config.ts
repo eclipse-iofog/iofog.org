@@ -130,7 +130,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Eclipse ioFog, ioFog and Eclipse are trademarks of the Eclipse Foundation. Copyright © ${new Date().getFullYear()} Eclipse Foundation. Contributors include Datasance, the maintainer of Eclipse ioFog and publisher of an enterprise distribution.`,
+      copyright: `Eclipse ioFog, ioFog and Eclipse are trademarks of the Eclipse Foundation. Copyright © ${new Date().getFullYear()} Eclipse Foundation.`,
     },
     prism: {
       theme: prismThemes.github,
