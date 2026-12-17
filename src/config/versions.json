@@ -1,0 +1,16 @@
+{
+  "_readme": "Release versions for iofog.org (W2; decision 2026-12-17-iofog-org-site). docsLabel is what readers see. Must match the submodule tags in components/ (npm run release:bump writes both). Placeholders such as {{PLATFORM_TRAIN}} in component docs are filled from here at import.",
+  "docsLabel": "v3.9",
+  "platformTrain": "3.9.6",
+  "controllerVersion": "3.9.6",
+  "iofogctlVersion": "3.9.6",
+  "operatorVersion": "3.9.6",
+  "routerVersion": "3.9.6",
+  "natsVersion": "2.15.4",
+  "edgeletVersion": "1.1.5",
+  "consoleVersion": "1.2.0",
+  "goSdkVersion": "3.9.6",
+  "onnxVersion": "0.1.1",
+  "onnxDashboardVersion": "0.1.1",
+  "onnxRuntimeVersion": "1.31.0"
+}

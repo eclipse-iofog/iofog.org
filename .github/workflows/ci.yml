@@ -1,0 +1,84 @@
+# Checks for every pull request to develop or master, and every push to develop.
+# The audit job is a gate: any advisory not in scripts/audit/audit-allowlist.json fails it.
+# Nothing here deploys. Releases go to eclipse-iofog/iofog.org as two pull requests
+# (source into release/<minor>, build into gh-pages); see the decision 2026-12-17-iofog-org-site.
+# Actions are pinned to commit SHAs.
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, master]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Import component docs
+        run: npm run import:components
+      - name: Type check
+        run: npm run typecheck
+      # Datasance names left after the name map. Report only until the component docs are
+      # fixed upstream (W3.4); then this step drops continue-on-error.
+      - name: Name map leftovers (report only)
+        run: npm run check:names
+        continue-on-error: true
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Component docs come from the submodules in components/.
+          submodules: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # onBrokenLinks is 'throw', so the build also fails on broken internal links.
+      # build:full adds the frozen 3.7 and 3 docs from the `archive` branch.
+      - name: Build
+        run: npm run build:full
+      # Every URL of the old site still answers: kept, redirected or listed as gone.
+      - name: URL map (strict)
+        run: npm run check:url-map -- build --strict
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: build/
+          retention-days: 3
+          if-no-files-found: error
+
+  audit:
+    name: audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Audit gate
+        run: node scripts/audit/audit-gate.js

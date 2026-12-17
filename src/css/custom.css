@@ -1,0 +1,119 @@
+/*
+ * iofog.org theme: the ioFog brand from the old Gatsby site (static/styles/index.scss),
+ * mapped onto Docusaurus' Infima variables. No Datasance design system here.
+ */
+
+@font-face {
+  font-family: 'Averta';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/Averta/37D7FF_0_0.woff2') format('woff2'), url('/fonts/Averta/37D7FF_0_0.woff') format('woff');
+}
+@font-face {
+  font-family: 'Averta';
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url('/fonts/Averta/37D7FF_1_0.woff2') format('woff2'), url('/fonts/Averta/37D7FF_1_0.woff') format('woff');
+}
+@font-face {
+  font-family: 'Averta';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/Averta/37D7FF_2_0.woff2') format('woff2'), url('/fonts/Averta/37D7FF_2_0.woff') format('woff');
+}
+@font-face {
+  font-family: 'Averta';
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url('/fonts/Averta/37D7FF_3_0.woff2') format('woff2'), url('/fonts/Averta/37D7FF_3_0.woff') format('woff');
+}
+
+:root {
+  --iofog-navy: #002e43;
+  --iofog-blue: #4668fd;
+  --iofog-bg: #fafcff;
+  --iofog-muted: #57687d;
+
+  --ifm-font-family-base: 'Averta', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ifm-heading-font-family: var(--ifm-font-family-base);
+  --ifm-color-primary: #4668fd;
+  --ifm-color-primary-dark: #2a51fd;
+  --ifm-color-primary-darker: #1c46fc;
+  --ifm-color-primary-darkest: #0333ea;
+  --ifm-color-primary-light: #627ffd;
+  --ifm-color-primary-lighter: #708afd;
+  --ifm-color-primary-lightest: #9aacfe;
+  --ifm-font-color-base: var(--iofog-navy);
+  --ifm-heading-color: var(--iofog-navy);
+  --ifm-color-content-secondary: var(--iofog-muted);
+  --ifm-background-color: #fff;
+  --ifm-footer-background-color: var(--iofog-bg);
+  --ifm-code-font-size: 92%;
+  --docusaurus-highlighted-code-line-bg: rgba(70, 104, 253, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #8ea2fe;
+  --ifm-color-primary-dark: #6f88fd;
+  --ifm-color-primary-darker: #5f7bfd;
+  --ifm-color-primary-darkest: #3056fd;
+  --ifm-color-primary-light: #adbcfe;
+  --ifm-color-primary-lighter: #bdc9fe;
+  --ifm-color-primary-lightest: #e6ebff;
+  --ifm-font-color-base: #e3e9f0;
+  --ifm-heading-color: #fff;
+  --ifm-background-color: #001c2a;
+  --ifm-footer-background-color: #00151f;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
+}
+
+.navbar__logo img {
+  height: 28px;
+}
+[data-theme='dark'] .navbar__logo img {
+  filter: brightness(0) invert(1);
+}
+
+.navbar-version {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ifm-color-content-secondary);
+  padding: 0 0.5rem;
+}
+
+.header-github-link::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  display: flex;
+  background-color: var(--ifm-navbar-link-color);
+  mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+.header-github-link:hover::before {
+  background-color: var(--ifm-color-primary);
+}
+
+/* Home and placeholder pages (W2). The real home page arrives in W3. */
+.hero--iofog {
+  background: var(--iofog-bg);
+  padding: 5rem 0 4rem;
+}
+[data-theme='dark'] .hero--iofog {
+  background: var(--ifm-background-color);
+}
+.hero--iofog .hero__title {
+  font-size: 2.75rem;
+  line-height: 1.15;
+}
+.hero--iofog .hero__subtitle {
+  color: var(--ifm-color-content-secondary);
+  max-width: 40rem;
+}
+.hero--iofog .button + .button {
+  margin-left: 0.75rem;
+}
