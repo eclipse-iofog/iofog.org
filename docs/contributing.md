@@ -44,4 +44,6 @@ Keep a pull request to one change. A maintainer reviews it and may ask for chang
 
 ## Improve the docs
 
-The reference pages on this site come from the `docs/` folder of each component repository, so fix them there. The other pages are in the website repository; the **Edit this page** link at the bottom of each page opens the source.
+The reference pages on this site come from the `docs/` folder of each component repository. Fix them there, with a pull request as above. Each reference page names its component.
+
+For the other pages (this guide, the home, releases and community pages), open an issue in [eclipse-iofog/iofog.org](https://github.com/eclipse-iofog/iofog.org/issues). Name the page and say what is wrong.

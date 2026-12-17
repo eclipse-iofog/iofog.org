@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t d" font-family="Averta, system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t d" font-family="Figtree Variable, Figtree, system-ui, sans-serif">
   <title id="t">ioFog architecture</title>
   <desc id="d">The control plane holds the Controller with the EdgeOps Console, a Router and a NATS hub. iofogctl on a workstation and the browser talk to the Controller API. Three Edgelet nodes each run a Router, a NATS leaf and microservices. Every node opens its connections out to the control plane, so nodes can sit behind NAT or a firewall.</desc>
   <defs>

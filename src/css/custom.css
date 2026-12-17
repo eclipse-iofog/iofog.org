@@ -3,34 +3,10 @@
  * mapped onto Docusaurus' Infima variables. No Datasance design system here.
  */
 
-@font-face {
-  font-family: 'Averta';
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  src: url('/fonts/Averta/37D7FF_0_0.woff2') format('woff2'), url('/fonts/Averta/37D7FF_0_0.woff') format('woff');
-}
-@font-face {
-  font-family: 'Averta';
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-  src: url('/fonts/Averta/37D7FF_1_0.woff2') format('woff2'), url('/fonts/Averta/37D7FF_1_0.woff') format('woff');
-}
-@font-face {
-  font-family: 'Averta';
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url('/fonts/Averta/37D7FF_2_0.woff2') format('woff2'), url('/fonts/Averta/37D7FF_2_0.woff') format('woff');
-}
-@font-face {
-  font-family: 'Averta';
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-  src: url('/fonts/Averta/37D7FF_3_0.woff2') format('woff2'), url('/fonts/Averta/37D7FF_3_0.woff') format('woff');
-}
+/* Figtree (SIL OFL 1.1), served from this site: no third-party font request. It replaced
+   Averta, a commercial font from the old site, in W4 (founder, 2026-12-17). */
+@import '@fontsource-variable/figtree/wght.css';
+@import '@fontsource-variable/figtree/wght-italic.css';
 
 :root {
   --iofog-navy: #002e43;
@@ -38,14 +14,15 @@
   --iofog-bg: #fafcff;
   --iofog-muted: #57687d;
 
-  --ifm-font-family-base: 'Averta', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ifm-font-family-base: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --ifm-heading-font-family: var(--ifm-font-family-base);
-  --ifm-color-primary: #4668fd;
-  --ifm-color-primary-dark: #2a51fd;
-  --ifm-color-primary-darker: #1c46fc;
+  /* #2a51fd, not the logo blue #4668fd: text links need 4.5:1 on the grey sidebar (W4.1). */
+  --ifm-color-primary: #2a51fd;
+  --ifm-color-primary-dark: #1c46fc;
+  --ifm-color-primary-darker: #0d3bf5;
   --ifm-color-primary-darkest: #0333ea;
-  --ifm-color-primary-light: #627ffd;
-  --ifm-color-primary-lighter: #708afd;
+  --ifm-color-primary-light: #4668fd;
+  --ifm-color-primary-lighter: #627ffd;
   --ifm-color-primary-lightest: #9aacfe;
   --ifm-font-color-base: var(--iofog-navy);
   --ifm-heading-color: var(--iofog-navy);
@@ -57,7 +34,7 @@
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: #8ea2fe;
+  --ifm-color-primary: #9aacfe;
   --ifm-color-primary-dark: #6f88fd;
   --ifm-color-primary-darker: #5f7bfd;
   --ifm-color-primary-darkest: #3056fd;
@@ -266,4 +243,19 @@
 }
 [data-theme='dark'] .home-logos .logo-dark {
   display: block;
+}
+
+/* Links inside running text are underlined, so colour is not the only cue (WCAG 1.4.1). */
+.markdown p a,
+.markdown li a,
+.markdown td a,
+main p a,
+.home-release a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Search shortcut hint: the plugin's grey fails contrast on the grey key. */
+.navbar kbd {
+  color: var(--ifm-color-emphasis-700);
 }
