@@ -1,24 +1,41 @@
 ---
 title: What is ioFog
-description: Eclipse ioFog in one page, with links to the component reference.
+description: What Eclipse ioFog does, the parts of a cluster, and where to start.
+sidebar_position: 1
 ---
 
 # What is ioFog
 
-Eclipse ioFog is an open source platform to deploy, connect and operate workloads on edge nodes. A control plane holds the desired state, and each edge node runs an agent that applies it.
+Eclipse ioFog deploys and runs container applications on edge machines from one control plane. You describe what should run, and where, in YAML files. The control plane stores that desired state. Each edge machine runs Edgelet, which pulls its share of the state and runs it. When the network drops, Edgelet keeps running the last state it received and reports back when the connection returns.
 
-The platform has these parts:
+These docs cover ioFog {{DOCS_LABEL}}: platform train {{PLATFORM_TRAIN}} with Edgelet {{EDGELET_VERSION}}. The [support matrix](/docs/releases/support-matrix/) lists every component version.
 
-- **[Controller](/docs/reference/controller/)**: the control plane API. It stores nodes, applications and their configuration.
-- **[Edgelet](/docs/reference/edgelet/)**: the agent on each edge node. It runs the workloads the Controller assigns.
-- **[Router](/docs/reference/router/)** and **[NATS server](/docs/reference/nats-server/)**: messaging and service connections between nodes.
-- **[iofogctl](/docs/reference/iofogctl/)**: the command line tool to deploy and manage a cluster.
-- **[Operator](/docs/reference/operator/)**: runs the control plane on Kubernetes.
-- **[EdgeOps Console](/docs/reference/edgeops-console/)**: the web interface.
-- **[Go SDK](/docs/reference/go-sdk/)** and the **[ONNX inference server](/docs/reference/ai-inference-onnx/)**: for building and running workloads.
+## What you can run
 
-:::note
+- Applications and their microservices, as Linux or WebAssembly containers.
+- AI models and datasets, pulled from OCI registries or Hugging Face and mounted into the microservices that use them.
+- Configuration, secrets and volumes, delivered to the nodes that need them.
+- Service connections and messaging between microservices on different nodes.
 
-This page is a placeholder while the site moves to the new docs. A short learning path, from install to a first application, follows soon.
+## Where to start
 
-:::
+1. Read [Core concepts](/docs/get-started/core-concepts/) and [Architecture](/docs/get-started/architecture/). Together they take about ten minutes.
+2. [Install iofogctl](/docs/get-started/install-iofogctl/).
+3. Pick a quick start. Each one ends with a running application on an Edgelet node.
+
+| Quick start | You need |
+| --- | --- |
+| [On one machine](/docs/get-started/quick-start-local/) | A Linux machine, or macOS or Windows with Docker |
+| [On Kubernetes](/docs/get-started/quick-start-kubernetes/) | A Kubernetes cluster, and a Linux machine for the Edgelet node |
+| [On remote hosts](/docs/get-started/quick-start-remote/) | Two Linux machines you can reach over SSH |
+
+Coming from ioFog 3.7? Read [Coming from ioFog 3.7](/docs/releases/coming-from-3-7/) first. Some names changed, and there is no in-place upgrade.
+
+## How the docs are organized
+
+| Section | Read it to |
+| --- | --- |
+| Get started | Understand ioFog and run a first application |
+| Use ioFog | Deploy a control plane, add nodes and deploy applications |
+| Releases | See what changed, how to upgrade, and which versions belong together |
+| Reference | Look up a command, a YAML field, an API route or a configuration key |

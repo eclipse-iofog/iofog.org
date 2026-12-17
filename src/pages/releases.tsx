@@ -45,8 +45,28 @@ export default function Releases(): React.ReactElement {
             ))}
           </tbody>
         </table>
+        <h2>3.9</h2>
+        <ul>
+          <li>AI models and knowledge: Model and Knowledge resources from OCI registries or Hugging Face (3.9.0).</li>
+          <li>Image pull status: a failed pull no longer stops the running workload (3.9.4).</li>
+          <li>NATS leaf trees and named Router bridges (3.9.5).</li>
+          <li>Security fixes in every component, and an SBOM in every repository (3.9.6).</li>
+        </ul>
+        <h2>3.8</h2>
+        <ul>
+          <li>Edgelet replaces the Java agent on every node.</li>
+          <li>EdgeOps Console ships inside the Controller image.</li>
+          <li>Built-in OpenID Connect sign-in in the Controller.</li>
+          <li>A new start: there is no in-place upgrade from 3.7.</li>
+        </ul>
         <p>
-          Docs for earlier releases are on <Link to="/docs/older-releases/">Older releases</Link>.
+          The <Link to="/docs/releases/release-notes/">release notes</Link> have one line per feature, and{' '}
+          <Link to="/docs/releases/upgrade/">Upgrade</Link> has the steps.
+        </p>
+        <h2>Earlier releases</h2>
+        <p>
+          The notes for 3.7 and older are on each component's GitHub releases page, and the docs of those releases are on{' '}
+          <Link to="/docs/older-releases/">Older releases</Link>.
         </p>
       </main>
     </Layout>
