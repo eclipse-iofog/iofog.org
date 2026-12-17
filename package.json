@@ -97,6 +97,8 @@
     "build:pp": "gatsby build --prefix-paths",
     "deploy:gh": "npm run clean && npm run build && gh-pages -d public",
     "clean": "rm -rf public && rm -rf .cache",
+    "archive:build": "scripts/archive/build-archive.sh",
+    "check:url-map": "node scripts/url-map/check-url-map.js",
     "lint:js": "eslint --ext .js,.jsx .",
     "lint:md": "remark content && npm run spellcheck",
     "write-good": "write-good $(glob 'content/**/*.md')",
