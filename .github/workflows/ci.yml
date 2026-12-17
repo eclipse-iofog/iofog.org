@@ -36,11 +36,10 @@ jobs:
         run: npm run import:components
       - name: Type check
         run: npm run typecheck
-      # Datasance names left after the name map. Report only until the component docs are
-      # fixed upstream (W3.4); then this step drops continue-on-error.
-      - name: Name map leftovers (report only)
+      # Fails on any Datasance name left after the name map and the line edits in
+      # scripts/components/iofog-pages.yaml, and on an edit that no longer matches its page.
+      - name: Name map leftovers
         run: npm run check:names
-        continue-on-error: true
 
   build:
     name: build
