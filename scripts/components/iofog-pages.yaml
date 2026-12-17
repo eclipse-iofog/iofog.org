@@ -1,0 +1,58 @@
+# How component docs become iofog.org pages (W2; decision 2026-12-17-iofog-org-site,
+# rulings Q8 and Q16). The component repos publish one set of docs, written for the
+# Datasance build. This file changes three things at import:
+#   1. components: per-repo changes to the docs.yaml manifest (names, routes, globs) and a
+#      deny list of pages that are Datasance-only.
+#   2. names: the Datasance-to-ioFog name map, applied to page text in order. Taken from
+#      the FLAVOR switch in iofogctl's Makefile and the "Coming from Eclipse ioFog" table.
+#   3. unlink: links to Datasance sites that have no iofog.org page; the link text stays.
+# Then the leftover check reports any Datasance name still on a page (allow: lists facts
+# that keep the name, such as an annotation key the code hard-codes).
+
+components:
+  iofogctl:
+    component: iofogctl
+    title: iofogctl
+    routes:
+      cli/potctl: cli/iofogctl
+    globs:
+      potctl_md/potctl*.md: iofogctl_md/iofogctl*.md
+    exclude: []
+  edgeops-console:
+    routes:
+      /get-started/edgeops-console: edgeops-console
+    exclude: []
+
+names:
+  - [https://docs.datasance.com/reference/, /docs/reference/]
+  # Versioned Controller API links (iofogctl NATS rule pages) go to the one current API page.
+  - [https://docs.datasance.com/api/v3.9.0/, /docs/api/]
+  - [https://docs.datasance.com/api/, /docs/api/]
+  - [https://downloads.datasance.com, https://iofog.datasance.com]
+  - [https://datasance.github.io/iofog-operator, https://eclipse-iofog.github.io/iofog-operator]
+  - [https://github.com/Datasance/potctl, https://github.com/eclipse-iofog/iofogctl]
+  - [Datasance/potctl, eclipse-iofog/iofogctl]
+  - [https://github.com/Datasance/, https://github.com/eclipse-iofog/]
+  - ["Datasance/", "eclipse-iofog/"]
+  - [ghcr.io/datasance, ghcr.io/eclipse-iofog]
+  - [controlplanes.datasance.com, controlplanes.iofog.org]
+  - [datasance.com/v3, iofog.org/v3]
+  - [datasance.com/component, iofog.org/component]
+  - ['\bpotctl\b', iofogctl]
+  - ['\bPOTCTL', IOFOGCTL]
+  - ['\bDatasance PoT\b', Eclipse ioFog]
+  - ['\bPoT\b', ioFog]
+
+unlink:
+  - https://docs.datasance.com
+  - https://www.datasance.com
+  - https://datasance.com
+
+leftovers:
+  pattern: '(datasance|\bpotctl\b|\bPoT\b)'
+  flags: i
+  allow:
+    # Hard-coded in iofog-operator: the NATS server Secret annotation key.
+    - datasance.com/nats-replicas
+    # Linux package host for both builds (iofogctl Makefile PACKAGE_REPO_BASE).
+    - iofog.datasance.com

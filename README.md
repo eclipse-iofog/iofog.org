@@ -1,49 +1,37 @@
 # iofog.org
 
-## Setup
+Source of [iofog.org](https://iofog.org), the Eclipse ioFog website and community docs. Built with [Docusaurus](https://docusaurus.io).
+
+## Layout
+
+- `src/pages/`: home, releases and community pages.
+- `docs/`: the learning path, written here.
+- `components/`: the ioFog component repos as git submodules, pinned to the release tags of the current train. `npm run import:components` turns their `docs/docs.yaml` manifests into `docs/reference/` (git-ignored) and applies the ioFog name map in `scripts/components/iofog-pages.yaml`.
+- `src/config/versions.json`: the versions shown on the site. Must match the submodule tags.
+- `scripts/archive/`: builds the frozen docs for ioFog 3.7 and 3.0 (branch `archive`) and copies them into a build.
+- `scripts/url-map/`: every URL of the old site and where it goes now. The build writes the redirect pages.
+
+## Work on it
+
+Node 24 (see `.nvmrc`).
 
 ```sh
-nvm use
-npm install
+git clone --recurse-submodules https://github.com/Datasance/iofog.org
+cd iofog.org
+npm ci
+npm start              # dev server, without the archive
+npm run build:full     # site, redirects and frozen archive, in build/
+npm run check:url-map -- build --strict
 ```
 
-## Local development
+Component reference pages are edited in their own repos under [github.com/eclipse-iofog](https://github.com/eclipse-iofog), not here.
 
-```sh
-npm start
+## Release
 
-# http://localhost:8000/
-```
+1. `npm run release:bump -- platform=<x.y.z> edgelet=<x.y.z>` pins the submodules and updates `versions.json` (also `console=`, `onnx=`, `nats=`).
+2. Build, check, and merge the pull request into `develop`.
+3. Open two pull requests on eclipse-iofog/iofog.org: the source into `release/<minor>` and the build into `gh-pages`.
 
-## Publish updates to GitHub Pages (maintainers only)
+## License
 
-Builds the Gatsby project and pushes it to GitHub Pages. This must be only done from `master` branch on no other!
-
-```bash
-git fetch
-git checkout origin/master
-npm run deploy:gh
-```
-
-You can test the release Gatsby build using `npm run-script build`, and to preview the website locally, follow instructions in [Local Deployment](#local-development).
-
-## Cut a new major/minor version and publish (maintainers only)
-
-To create a new version of documentation (usually for new major release), we need to first update the npm package version and then create a new version of the documentation.
-Note that the staging documentation in `content/docs/next` will be used to create the new version.
-If there are any fixed in the previous documentation, it is advisable to propagate them into the staging documentation first before proceeding.
-
-```bash
-npm version 1.2.0 --no-git-tag-version
-node scripts/copy-docs.js 1.2.0
-```
-
-After this you are ready to checkin the new version.
-
-## Serving static files
-
-If you need to serve arbitrary static files from the site (e.g. images, zips, etc), place them in the `static/` directory. Anything placed in there will be served, as-is from the root of the domain. e.g. `static/my-file.txt` will be available at `https://iofog.org/my-file.txt`.
-
-## Staging deployment of iofog.org
-
-The staging deployment and update is done automatically in Azure pipeline. The cluster for the deployment is defined in azure-pipelines.yaml using `stagingCluster` and `stagingClusterRegion` variables. The deployment itself is specified in deploy/staging.yaml.
+[Eclipse Public License 2.0](LICENSE).

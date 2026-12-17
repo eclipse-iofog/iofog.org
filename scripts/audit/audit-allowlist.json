@@ -1,0 +1,4 @@
+{
+  "_readme": "Advisories that may stay open. Only for build-time tools whose code never ships to readers. Each entry needs id (GHSA), package, reason and expires (YYYY-MM-DD, at most 90 days ahead). Expired entries fail the gate.",
+  "entries": []
+}

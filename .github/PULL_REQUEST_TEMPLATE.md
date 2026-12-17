@@ -1,11 +1,14 @@
 <!--
-********************************************************************************
-IMPORTANT: the documentation is versioned, so most changes should be made to the
-files in content/docs/next which will then get published in the next major or
-minor release. You are welcome to also back-port the change to older versions,
-if it's applicable.
-********************************************************************************
-Thank you for your contribution!
-Contributor Guide: https://iofog.org/docs/contributing/guidelines.html
-Code of Conduct: https://iofog.org/docs/contributing/code-of-conduct.html
+Thank you for your contribution.
+
+- Site pages (home, releases, community) are in src/pages; the learning path is in docs/.
+- Component reference pages are not edited here. They come from the component repos
+  (components/ submodules). Open the change in that repo under github.com/eclipse-iofog.
+- Contributions need a signed Eclipse Contributor Agreement: https://www.eclipse.org/legal/ECA.php
 -->
+
+## What changes
+
+## How it was checked
+
+- [ ] `npm run build` passes
