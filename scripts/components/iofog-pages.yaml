@@ -25,6 +25,9 @@ components:
       # Example database values and the CR name: the ioFog build names its ControlPlane
       # `iofog` (iofogctl Makefile, CLI_CP_CR_NAME).
       - { from: '^(\s*(?:user|databaseName)): pot #', to: '$1: iofog #' }
+      # Links to the generated command pages: the glob above reads iofogctl_md, so point
+      # the links there too and they resolve to site pages, not GitHub.
+      - { from: '(\]\((?:\.\./)*)potctl_md/potctl', to: '$1iofogctl_md/iofogctl' }
       - { file: docs/yaml/kubernetes-control-plane.md, from: 'custom resource name is \*\*`pot`\*\*', to: 'custom resource name is **`iofog`**' }
   edgeops-console:
     routes:

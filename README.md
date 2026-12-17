@@ -28,9 +28,7 @@ Component reference pages are edited in their own repos under [github.com/eclips
 
 ## Release
 
-1. `npm run release:bump -- platform=<x.y.z> edgelet=<x.y.z>` pins the submodules and updates `versions.json` (also `console=`, `onnx=`, `nats=`).
-2. Build, check, and merge the pull request into `develop`.
-3. Open two pull requests on eclipse-iofog/iofog.org: the source into `release/<minor>` and the build into `gh-pages`.
+See [RELEASING.md](RELEASING.md): patch bumps, a new minor, freezing a version, and the two pull requests to eclipse-iofog/iofog.org (source into `release/<minor>`, build into `gh-pages`).
 
 ## License
 

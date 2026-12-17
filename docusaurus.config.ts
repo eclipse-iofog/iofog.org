@@ -6,6 +6,23 @@ import path from 'path';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import { themes as prismThemes } from 'prism-react-renderer';
+
+// The GitHub light theme with its five low-contrast token colours darkened to at least 4.5:1
+// on the code background #f6f8fa (WCAG AA, W4.1 check). Same hues, same token mapping.
+const AA_SWAPS: Record<string, string> = {
+  '#999988': '#636c76',
+  '#e3116c': '#c4105e',
+  '#36acaa': '#167270',
+  '#00a4db': '#00739c',
+  '#d73a49': '#c42b3c',
+};
+const lightCodeTheme = {
+  ...prismThemes.github,
+  styles: prismThemes.github.styles.map((s) => ({
+    ...s,
+    style: { ...s.style, ...(s.style.color && AA_SWAPS[s.style.color] ? { color: AA_SWAPS[s.style.color] } : {}) },
+  })),
+};
 import versions from './src/config/versions.json';
 import fillVersions from './src/remark/fillVersions';
 
@@ -53,8 +70,7 @@ const config: Config = {
           routeBasePath: 'docs',
           sidebarPath: './sidebars.ts',
           // Imported reference pages are edited in their component repos, not here.
-          editUrl: ({ docPath }) =>
-            docPath.startsWith('reference/') ? undefined : `https://github.com/Datasance/iofog.org/edit/develop/docs/${docPath}`,
+          // No "Edit this page" link: the Contributing page says where a fix goes (founder, 2026-12-17).
           showLastUpdateTime: false,
         },
         blog: false,
@@ -133,7 +149,7 @@ const config: Config = {
       copyright: `Eclipse ioFog, ioFog and Eclipse are trademarks of the Eclipse Foundation. Copyright © ${new Date().getFullYear()} Eclipse Foundation.`,
     },
     prism: {
-      theme: prismThemes.github,
+      theme: lightCodeTheme,
       darkTheme: prismThemes.dracula,
       additionalLanguages: ['bash', 'go'],
     },
