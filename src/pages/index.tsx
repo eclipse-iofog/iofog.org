@@ -186,9 +186,15 @@ export default function Home(): React.ReactElement {
                 Source on GitHub
               </Link>
             </div>
-            <p className="home-contributors">
-              Organizations that have contributed to ioFog include Datasance, Edgeworx, Orange, Red Hat, Siemens and VMware.
-            </p>
+            <h3 className="home-contrib-title">Active contributors</h3>
+            <div className="home-logos">
+              <Link href="https://www.datasance.com" aria-label="Datasance">
+                {/* Datasance horizontal lockup from Datasance/dds logo/lockups/datasance (light on white, dark on navy). */}
+                <img className="logo-light" src={useBaseUrl('/images/logos/datasance-horizontal-light.svg')} alt="Datasance" width={218} height={40} />
+                <img className="logo-dark" src={useBaseUrl('/images/logos/datasance-horizontal-dark.svg')} alt="Datasance" width={218} height={40} />
+              </Link>
+            </div>
+            <p className="home-contributors">Past contributors include Edgeworx, Orange, Red Hat, Siemens and VMware.</p>
           </div>
         </section>
       </main>

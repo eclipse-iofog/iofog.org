@@ -68,6 +68,7 @@
   --ifm-heading-color: #fff;
   --ifm-background-color: #001c2a;
   --ifm-footer-background-color: #00151f;
+  --ifm-color-content-secondary: #a9b6c6;
   --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
 }
 
@@ -244,4 +245,25 @@
   .home-ai {
     grid-template-columns: 1fr;
   }
+}
+.home-contrib-title {
+  margin-top: 2.5rem;
+  font-size: 1.15rem;
+}
+.home-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+}
+.home-logos img {
+  height: 40px;
+  width: auto;
+}
+.home-logos .logo-dark,
+[data-theme='dark'] .home-logos .logo-light {
+  display: none;
+}
+[data-theme='dark'] .home-logos .logo-dark {
+  display: block;
 }
